@@ -1,0 +1,6 @@
+'use strict';
+if(PL.session()?.token)location.replace('3pl_home.html');
+const form=document.getElementById('login');form.addEventListener('submit',async e=>{e.preventDefault();const button=document.getElementById('submit'),msg=document.getElementById('message');button.disabled=true;button.textContent='Signing in…';msg.textContent='';try{const data=await PL.request('login',{name:document.getElementById('name').value.trim(),password:document.getElementById('password').value});PL.setSession({token:data.token,name:data.name,admin:data.admin});location.replace('3pl_home.html')}catch(err){msg.textContent=err.message||'Unable to sign in.'}finally{button.disabled=false;button.textContent='Sign in'}});
+
+async function loadPlayers(){const select=document.getElementById('name'),msg=document.getElementById('message');try{const data=await PL.request('players');select.replaceChildren(new Option('Select your name',''),...data.names.map(n=>new Option(n,n)));select.disabled=false;document.getElementById('submit').disabled=false;msg.textContent='';}catch(e){select.replaceChildren(new Option('Unable to load players',''));msg.textContent='Could not load player list. Refresh to retry. '+e.message;}}
+loadPlayers();

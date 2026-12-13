@@ -1,0 +1,1 @@
+V4.3: Deploy Apps Script V2.6 first. Past Picks loads a week of historical results per request and caches for two minutes in memory. Active day is never cached. Normal Refresh buttons and calendar footnote removed; error recovery retained. No scoring or spreadsheet changes. Keep CNAME. Run diagnose3PL after script update.
