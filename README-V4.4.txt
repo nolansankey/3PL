@@ -1,0 +1,1 @@
+V4.4 requires Apps Script 2.7. Run diagnose3PL, optionally activateSunday3PL for Dec 13 mock only, then redeploy. Never rerun setupPrizes3PL. Existing sheet formulas are not migrated; website scores are authoritative until formula migration. No live edits were made. Keep CNAME and archives. Test on real devices.
