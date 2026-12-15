@@ -12,7 +12,7 @@ $('content').addEventListener('change',e=>{if(e.target.id==='metric'){metric=e.t
 function easternPart(v,part){if(!v)return '';const p=Object.fromEntries(new Intl.DateTimeFormat('en-US',{timeZone:'America/New_York',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).formatToParts(new Date(v)).map(x=>[x.type,x.value]));return part==='date'?`${p.year}-${p.month}-${p.day}`:`${p.hour}:${p.minute}`;}
 function weeklyChart(p){const max=Math.max(1,...p.weekly.map(w=>w.leader||0));return `<div class="weekly-chart">${p.weekly.map(w=>{const active=w.week<=p.activeWeek;return `<div><div class="weekly-column">${active?`<div class="weekly-leader" style="height:${100*w.leader/max}%"><small>${w.leader===w.points?'':w.leader}</small></div><div class="weekly-own" style="height:${100*w.points/max}%"><b>${w.points}</b></div>`:''}</div><b>W${w.week}${w.week===p.activeWeek?'*':''}</b><small>${active?'#'+w.rank:'—'}</small></div>`}).join('')}</div><small>Solid: your score · Dashed: weekly leader</small>`;}
 
-installPullRefresh(async()=>{if(busy)return;if(page==='admin'&&!confirm('Refresh commissioner data? Unsaved form edits will be lost.'))return;await load()});
+installPullRefresh(async()=>{if(busy)return false;if(page==='admin'&&!confirm('Refresh commissioner data? Unsaved form edits will be lost.'))return false;await load(true)});
 
 function nextAdminDate(s,qs){const next=dayId(s.week+(s.dayNumber===7?1:0),s.dayNumber===7?1:s.dayNumber+1),q=data.questions.find(q=>q.dayId===next);const d=q?.date?new Date(q.date):new Date(Date.parse(qs[0]?.date||s.now)+86400000);return d.toLocaleDateString('en-US',{timeZone:'America/New_York',weekday:'long',month:'short',day:'numeric'});}
 
