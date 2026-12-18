@@ -11,7 +11,7 @@ html{background:var(--navy)}.top{padding-top:0;position:relative;z-index:1;isola
 
 @supports(padding:env(safe-area-inset-top)){.top{padding-top:env(safe-area-inset-top,0px)}}
 /* V4.6.1: normal viewport and in-flow refresh feedback. */
-.top{padding-top:0;position:static;isolation:auto;z-index:auto}.pull-indicator{position:sticky;top:0;left:auto;transform:none;width:100%;border-radius:0;box-shadow:none;background:#dce8f3;color:#17334e;text-align:center;font-size:15px;font-weight:650;padding:12px;z-index:10;pointer-events:none}.pull-indicator.loading::before{content:'';display:inline-block;width:15px;height:15px;border:2px solid #527796;border-right-color:transparent;border-radius:50%;vertical-align:-2px;margin-right:9px;animation:refresh-spin .8s linear infinite}.pull-indicator.success{background:#e2efe6;color:#176343}.pull-indicator.failure{background:#f4dddd;color:#8d3030}.refresh-glyph{display:inline-block}.refresh-active .refresh-glyph{animation:refresh-spin .8s linear infinite}.refresh-active .icon-refresh{background:#dce8f3;pointer-events:none}@keyframes refresh-spin{to{transform:rotate(360deg)}}@media(prefers-reduced-motion:reduce){.pull-indicator.loading::before,.refresh-active .refresh-glyph{animation:none}}
+.top{padding-top:0;position:static;isolation:auto;z-index:auto}.pull-indicator{position:sticky;top:0;left:auto;transform:none;width:100%;border-radius:0;box-shadow:none;background:#dce8f3;color:#17334e;text-align:center;font-size:15px;font-weight:650;padding:12px;z-index:10;pointer-events:none}.pull-indicator.loading::before{content:'';display:inline-block;width:15px;height:15px;border:2px solid #527796;border-right-color:transparent;border-radius:50%;vertical-align:-2px;margin-right:9px;animation:refresh-spin .8s linear infinite}.pull-indicator.success{background:#e2efe6;color:#176343}.pull-indicator.failure{background:#f4dddd;color:#8d3030}.refresh-glyph{display:inline-block}.refresh-active .refresh-glyph{animation:refresh-spin .8s linear infinite}.refresh-active .icon-refresh{background:#dce8f3;pointer-events:none}@-webkit-keyframes refresh-spin{from{-webkit-transform:rotate(0deg)}to{-webkit-transform:rotate(360deg)}}@keyframes refresh-spin{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
 .season-facts,.scoring-examples{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:16px 0 10px;text-align:center}.season-facts>div,.scoring-examples>div{background:#edf2f7;border-radius:8px;padding:9px 3px}.season-facts strong,.scoring-examples strong{display:block;font-size:21px;color:var(--navy)}.season-facts small,.scoring-examples small{display:block;font-size:11px}.buy-in{text-align:center;font-weight:650;font-size:13px;margin-bottom:16px}.league-rules h3{color:var(--navy);font-size:16px;margin-top:16px}.examples{background:#edf2f7;border-radius:8px;padding:12px;margin:14px 0}.examples h3{margin-top:0}.examples>div+div{border-top:1px solid #cbd6e2;padding-top:12px;margin-top:12px}.example-choices{display:flex;gap:8px;margin-top:7px}.example-choices span{background:white;border:1px solid #cbd6e2;border-radius:5px;padding:4px 20px;font-size:12px}.scoring-examples{grid-template-columns:repeat(4,minmax(0,1fr))}.scoring-examples>div:last-child{background:#e2efe6}.scoring-examples>div:last-child strong{color:var(--green)}
 
 /* 4.7: explicit submission and draft states */
@@ -27,7 +27,7 @@ html{background:var(--navy)}.top{padding-top:0;position:relative;z-index:1;isola
 .saved-pick-mark{font-size:12px;margin-left:5px}.choice:not(.chosen).saved-pick{color:#17334e;background:#e1e8ef}
 .schedule-tip{font-size:13px;margin:10px 0}.schedule-reload{margin:8px 0}
 .question-edit select{display:block;width:100%;min-width:0;min-height:42px;padding:8px;background:#fff;color:#17334e;border:1px solid var(--line);border-radius:7px;font:inherit}
-@media(prefers-reduced-motion:reduce){.action-spinner,.action-feedback.working::before{animation:none}}
+
 
 /* 4.7.1: color-matched saved border only when it differs from current selection. */
 .choice.saved-pick.chosen{box-shadow:none}
@@ -38,3 +38,43 @@ html{background:var(--navy)}.top{padding-top:0;position:relative;z-index:1;isola
 .question-edit [aria-invalid=true]{outline:2px solid #b94a48;outline-offset:-1px;background:#fff7f7}
 .primary:disabled:has(.action-spinner){opacity:1}
 .primary.saved-confirm:disabled{opacity:1}
+
+/* V4.7.2: compact loading feedback and native mobile controls. */
+.action-spinner,.action-feedback.working::before,.pull-indicator.loading::before,.refresh-active .refresh-glyph{
+  -webkit-animation:refresh-spin .85s linear infinite;
+  animation:refresh-spin .85s linear infinite;
+  transform-origin:center;
+  -webkit-transform-origin:center;
+  animation-play-state:running;
+}
+/* Keep the small progress indicator moving even with Reduce Motion enabled;
+   no large or decorative motion is introduced. */
+.question-edit .two{align-items:start}
+.question-edit .field input[type=date],.question-edit .field input[type=time]{
+  display:block;width:100%;min-width:0;min-height:44px;height:44px;
+  padding:9px;border:1px solid #cbd5df;border-radius:6px;
+  background:#fff;color:var(--ink);font:inherit;font-size:16px;
+  -webkit-appearance:none;appearance:none;text-align:left;
+}
+.question-edit input::-webkit-date-and-time-value{text-align:left;margin:0}
+.question-edit input::-webkit-datetime-edit{padding:0}
+.schedule-actions{display:flex;flex-direction:column;align-items:center;gap:12px;padding:12px 8px;text-align:center}
+.schedule-actions .schedule-reload{margin:0;min-height:44px;min-width:150px}
+.schedule-tip,#schedule-feedback{padding-inline:4px}
+@media(max-width:720px){
+  /* iOS auto-zooms fields below 16px. Keep document zoom accessible. */
+  .field input,.field textarea,.field select,.login input,.login select,select.control{font-size:16px!important}
+  .shell{padding-left:max(12px,env(safe-area-inset-left,0px));padding-right:max(12px,env(safe-area-inset-right,0px))}
+}
+@media(display-mode:standalone){
+  /* Draw a solid non-blurred band under the iOS system status icons. */
+  body::before{content:"";position:fixed;top:0;left:0;right:0;height:env(safe-area-inset-top,0px);background:var(--navy);z-index:110;pointer-events:none}
+  .top{padding-top:env(safe-area-inset-top,0px)}
+  .pull-indicator{top:env(safe-area-inset-top,0px)}
+  footer{padding-bottom:calc(16px + env(safe-area-inset-bottom,0px))}
+}
+
+/* V4.8 account actions */
+#password-reset[hidden],#login[hidden]{display:none!important}.reset-back{display:block;margin:12px auto}.bulk-approve{margin:10px 0}.bulk-result{padding:9px 0}.bulk-result small{display:block}.bulk-result p{margin:4px 0}
+
+.login .secondary[hidden]{display:none!important}
