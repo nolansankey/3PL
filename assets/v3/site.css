@@ -66,11 +66,12 @@ html{background:var(--navy)}.top{padding-top:0;position:relative;z-index:1;isola
   .field input,.field textarea,.field select,.login input,.login select,select.control{font-size:16px!important}
   .shell{padding-left:max(12px,env(safe-area-inset-left,0px));padding-right:max(12px,env(safe-area-inset-right,0px))}
 }
+ .status-bar-fill{display:none}
 @media(display-mode:standalone){
   /* Draw a solid non-blurred band under the iOS system status icons. */
-  body::before{content:"";position:fixed;top:0;left:0;right:0;height:env(safe-area-inset-top,0px);background:var(--navy);z-index:110;pointer-events:none}
-  .top{padding-top:env(safe-area-inset-top,0px)}
-  .pull-indicator{top:env(safe-area-inset-top,0px)}
+  .status-bar-fill{display:block;position:fixed;top:0;left:0;width:100%;height:max(6px,env(safe-area-inset-top,0px));background:var(--navy);z-index:110;pointer-events:none}
+  .top{padding-top:max(6px,env(safe-area-inset-top,0px))}
+  .pull-indicator{top:max(6px,env(safe-area-inset-top,0px))}
   footer{padding-bottom:calc(16px + env(safe-area-inset-bottom,0px))}
 }
 
@@ -78,3 +79,14 @@ html{background:var(--navy)}.top{padding-top:0;position:relative;z-index:1;isola
 #password-reset[hidden],#login[hidden]{display:none!important}.reset-back{display:block;margin:12px auto}.bulk-approve{margin:10px 0}.bulk-result{padding:9px 0}.bulk-result small{display:block}.bulk-result p{margin:4px 0}
 
 .login .secondary[hidden]{display:none!important}
+
+/* V4.9 — Monday standings and official-season clean slate. */
+.previous-week{border-top:1px solid var(--line);margin-top:10px;padding-top:12px}
+.previous-week h3{font-size:15px;color:var(--navy);margin:0 0 8px}
+.previous-week .week-standing{display:flex;align-items:center;gap:8px;padding:6px 0;border-bottom:1px solid #edf0f4;font-size:13px}
+.previous-week .week-standing:last-child{border:0}
+.previous-week .week-rank{width:30px;flex:none;text-align:center;font-weight:700;color:var(--navy)}
+.previous-week .week-name{min-width:0;overflow-wrap:anywhere;flex:1}
+.previous-week .week-points{font-weight:700;font-variant-numeric:tabular-nums}
+.board.monday .pickcol{width:85px}.board.monday .namecell{flex-wrap:nowrap}.board.monday .namecell .name{flex-basis:auto}
+@media(min-width:720px){.board.monday .pickcol{width:155px}}
