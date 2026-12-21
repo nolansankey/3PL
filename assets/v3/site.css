@@ -90,3 +90,5 @@ html{background:var(--navy)}.top{padding-top:0;position:relative;z-index:1;isola
 .previous-week .week-points{font-weight:700;font-variant-numeric:tabular-nums}
 .board.monday .pickcol{width:85px}.board.monday .namecell{flex-wrap:nowrap}.board.monday .namecell .name{flex-basis:auto}
 @media(min-width:720px){.board.monday .pickcol{width:155px}}
+
+.prize-schedule{margin:10px 0 14px}.prize-schedule h3{font-size:15px;margin:0 0 8px;color:var(--navy)}
